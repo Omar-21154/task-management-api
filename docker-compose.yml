@@ -1,0 +1,18 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: task_postgres
+    # Bu dəyərlər .env faylındakı DATABASE_URL ilə eyni olmalıdır.
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 12345
+      POSTGRES_DB: task_db
+    # "kompüterin_portu:konteynerin_portu"
+    ports:
+      - "5432:5432"
+    # Volume - konteyner silinsə belə, məlumatlar itmir.
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
